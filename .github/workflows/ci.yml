@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  security-events: write
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -53,7 +54,7 @@ jobs:
         run: uv run baysoz-cicost .github/workflows --format sarif --output baysoz-cicost.sarif --fail-on none
 
       - name: Upload SARIF to code scanning
-        if: always()
+        if: always() && github.event_name == 'push'
         uses: github/codeql-action/upload-sarif@b56ba49b26e50535fa1e7f7db0f4f7b4bf65d80d  # v3.28.10
         with:
           sarif_file: baysoz-cicost.sarif
